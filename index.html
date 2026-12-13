@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>kaddesign* · Catalina Pérez</title>
+<meta name="description" content="Diseño que conecta, marca que crece. Diseño gráfico, contenido digital y redes sociales.">
+<meta name="theme-color" content="#1b1b1b">
+<link rel="icon" href="img/asterisco-degradado.png">
+<meta property="og:title" content="kaddesign* · Diseño que conecta, marca que crece.">
+<meta property="og:description" content="Diseño gráfico · Contenido digital · Redes sociales">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&family=Inter+Tight:wght@800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --negro:#1b1b1b;
+    --verde-agua:#2fa79c;
+    --blanco:#fbfbfb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--negro)}
+  body{
+    font-family:Poppins,system-ui,sans-serif;color:#fff;background:var(--negro);
+    min-height:100vh;min-height:100dvh;overflow-x:hidden;position:relative;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* Fondo: tu textura negra (adwasd) a pantalla completa, con un movimiento muy lento */
+  .textura{position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:var(--negro) url(img/fondo-textura.jpg) center/cover no-repeat;
+    animation:deriva 30s ease-in-out infinite alternate}
+  main{position:relative;z-index:1;max-width:460px;margin:0 auto;
+    padding:calc(64px + env(safe-area-inset-top)) 22px calc(48px + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;align-items:center;text-align:center}
+
+  .logo{width:74%;max-width:300px}
+  h1{margin-top:44px;line-height:1}
+  h1 .serif{display:block;font:italic 400 clamp(32px,9.4vw,42px) 'Playfair Display',serif;letter-spacing:-.5px}
+  h1 .grueso{display:block;font:800 clamp(29px,8.6vw,38px) 'Inter Tight',sans-serif;letter-spacing:-1.6px;margin-top:2px}
+  .servicios{margin:52px 0 20px;font-size:clamp(11.5px,3.25vw,14.5px);white-space:nowrap;opacity:.92}
+
+  /* Panel de botones */
+  .botones{width:100%;display:flex;flex-direction:column;gap:14px}
+  .btn{position:relative;display:flex;align-items:center;gap:16px;width:100%;
+    padding:9px 22px 9px 9px;border-radius:999px;background:var(--blanco);color:#1b1b1b;
+    text-decoration:none;font-size:clamp(15px,4.2vw,17px);white-space:nowrap;overflow:hidden;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .btn .icono{flex:none;width:46px;height:46px;border-radius:50%;background:var(--verde-agua);
+    display:grid;place-items:center;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .btn .icono svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .btn .texto{flex:1;text-align:left}
+  .btn .flecha{width:16px;height:16px;fill:none;stroke:#1b1b1b;stroke-width:1.8;opacity:.35;
+    transition:transform .35s ease, opacity .35s ease}
+  .btn::after{content:"";position:absolute;inset:0;border-radius:inherit;
+    background:linear-gradient(100deg,transparent 30%,rgba(47,167,156,.10) 50%,transparent 70%);
+    transform:translateX(-100%);transition:transform .7s ease}
+  .btn:active{transform:scale(.975)}
+  @media (hover:hover){
+    .btn:hover{transform:translateY(-2px)}
+    .btn:hover .icono{transform:rotate(-12deg) scale(1.06)}
+    .btn:hover .flecha{transform:translate(3px,-3px);opacity:.8}
+    .btn:hover::after{transform:translateX(100%)}
+  }
+
+  .firma{margin-top:58px}
+  .firma .nombre{font:italic 400 clamp(14px,4vw,17px) Poppins;opacity:.92}
+  .firma .lema{font:italic 400 clamp(32px,9.6vw,46px) 'Playfair Display',serif;letter-spacing:-.5px;line-height:1.15;margin-top:4px}
+  .firma .correo{color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);transition:border-color .3s}
+  .firma .correo:hover{border-color:#fff}
+  .firma .datos{font-size:clamp(12.5px,3.6vw,16px);margin-top:8px;opacity:.92}
+
+  /* Sello circular */
+  .sello{margin-top:56px;width:112px;height:112px;position:relative}
+  .sello svg{position:absolute;inset:0;animation:gira 22s linear infinite}
+  .sello img{position:absolute;left:33%;top:33%;width:34%}
+
+  /* Animaciones suaves */
+  .entra{opacity:0;transform:translateY(16px);animation:entra .9s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes entra{to{opacity:1;transform:none}}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  @keyframes deriva{from{transform:scale(1.04)}to{transform:scale(1.12) translateY(-1.5%)}}
+  @media (prefers-reduced-motion:reduce){
+    .entra{animation:none;opacity:1;transform:none}
+    .sello svg,.textura{animation:none}
+  }
+
+  /* Sobre mí: botón que despliega un panel */
+  .sobre{width:100%;margin:0 0 16px;display:flex;flex-direction:column;align-items:center}
+  .sobre summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:9px;
+    font:italic 400 15px Poppins;color:#fff;padding:7px 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;
+    transition:background .3s,border-color .3s;-webkit-tap-highlight-color:transparent}
+  .sobre summary::-webkit-details-marker{display:none}
+  .sobre summary:hover{border-color:rgba(255,255,255,.6)}
+  .sobre summary .mas{font-style:normal;display:inline-block;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .sobre[open] summary{background:rgba(255,255,255,.08)}
+  .sobre[open] summary .mas{transform:rotate(45deg)}
+  .sobre .panel{width:100%;margin-top:14px;padding:24px 24px 22px;border-radius:26px;text-align:left;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:despliega .55s cubic-bezier(.2,.8,.2,1)}
+  .sobre .titulo{line-height:1;margin-bottom:14px}
+  .sobre .titulo em{display:block;font:italic 400 30px 'Playfair Display',serif;letter-spacing:-.5px}
+  .sobre .titulo b{display:block;font:800 27px 'Inter Tight',sans-serif;letter-spacing:-1.2px}
+  .sobre p{font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.88)}
+  .sobre p+p{margin-top:10px}
+  .sobre strong{font-weight:600;color:#fff}
+  .sobre .cursiva{font:italic 400 17px 'Playfair Display',serif;color:#fff}
+  .sobre .invita{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+  .sobre .escribeme{display:inline-block;font:800 17px 'Inter Tight',sans-serif;letter-spacing:-.4px;color:#fff;text-decoration:none;border-bottom:2px solid var(--verde-agua);transition:color .3s}
+  .sobre .escribeme:hover{color:var(--verde-agua)}
+  @keyframes despliega{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="textura" aria-hidden="true"></div>
+
+<main>
+  <img class="logo entra" style="animation-delay:.05s" src="img/logo-blanco.png" alt="kaddesign">
+
+  <h1 class="entra" style="animation-delay:.2s">
+    <span class="serif">Diseño que conecta,</span>
+    <span class="grueso">marca que crece.</span>
+  </h1>
+
+  <p class="servicios entra" style="animation-delay:.35s">Diseño gráfico · Contenido digital · Redes sociales</p>
+
+  <!-- ✏️ SOBRE MÍ: el texto va dentro de los <p>. <strong> = negrita, <span class="cursiva"> = cursiva serif -->
+  <details class="sobre entra" style="animation-delay:.42s">
+    <summary>Sobre mí <span class="mas">✱</span></summary>
+    <div class="panel">
+      <h2 class="titulo"><em>Hola,</em><b>soy Catha.</b></h2>
+      <p>Soy <strong>Diseñadora en Comunicación Visual</strong> titulada de la Universidad de Santiago de Chile (<strong>USACH</strong>) y estoy detrás de <strong>KadDesign</strong>.</p>
+      <p>Creo soluciones visuales que combinan <span class="cursiva">creatividad y estrategia</span>: branding, redes sociales, contenido digital, diseño editorial, audiovisual y fotografía, buscando que cada marca comunique con <span class="cursiva">claridad e impacto</span>.</p>
+      <p class="invita"><span class="cursiva">¿Necesitas mi ayuda o un poco más de claridad?</span> <a class="escribeme" href="https://wa.me/56932329614?text=Hola%20KadDesign%20%F0%9F%91%8B%20Vi%20tu%20tarjeta%20y%20necesito%20tu%20ayuda." target="_blank" rel="noopener">¡Escríbeme!</a></p>
+    </div>
+  </details>
+
+  <nav class="botones">
+
+    <!-- ✏️ BOTÓN 1 · PORTAFOLIO
+         Abre el archivo "portafolio.pdf" que está en esta misma carpeta.
+         Para cambiarlo: sube un PDF nuevo con el MISMO nombre (portafolio.pdf) y no tocas nada aquí. -->
+    <a class="btn entra" style="animation-delay:.5s" href="portafolio.pdf" target="_blank" rel="noopener">
+      <span class="icono"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></span>
+      <span class="texto">Portafolio</span>
+      <svg class="flecha" viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6"/></svg>
+    </a>
+
+    <!-- ✏️ BOTÓN 2 · WHATSAPP
+         Para cambiar el MENSAJE: edita solo el texto entre comillas de data-mensaje="..." (escríbelo normal, con tildes y emojis).
+         Para cambiar el NÚMERO: edita data-numero="..." (con 56, sin +, sin espacios).
+         No toques el href: la página lo arma sola a partir de esos dos datos. -->
+    <a class="btn entra" id="whatsapp" style="animation-delay:.6s"
+       data-numero="56932329614"
+       data-mensaje="Hola KadDesign 👋 Vi tu tarjeta y necesito tu ayuda."
+       href="https://wa.me/56932329614?text=Hola%20KadDesign%20%F0%9F%91%8B%20Vi%20tu%20tarjeta%20y%20necesito%20tu%20ayuda." target="_blank" rel="noopener">
+      <span class="icono"><svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 8 19.4z"/><path d="M9 8.6c0 3.4 2.9 6.4 6.4 6.4l1-1.6-2-1-1 .8a4.5 4.5 0 0 1-2.6-2.6l.8-1-1-2z" stroke-width="1.5"/></svg></span>
+      <span class="texto">Escríbeme por WhatsApp</span>
+      <svg class="flecha" viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6"/></svg>
+    </a>
+
+    <!-- ✏️ BOTÓN 3 · GUARDAR CONTACTO
+         Descarga el archivo "contacto.vcf" (nombre KadDesign, tu teléfono y correo).
+         Para cambiar esos datos, edita contacto.vcf con el Bloc de notas (ahí también hay ✏️). -->
+    <a class="btn entra" style="animation-delay:.7s" href="contacto.vcf" download="KadDesign.vcf">
+      <span class="icono"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M2.5 21a7.5 7.5 0 0 1 12.6-5.5"/><path d="M19 14v6M16 17h6"/></svg></span>
+      <span class="texto">Guarda mi contacto</span>
+      <svg class="flecha" viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6"/></svg>
+    </a>
+
+  </nav>
+
+  <div class="firma entra" style="animation-delay:.85s">
+    <p class="nombre">Catalina Pérez</p>
+    <p class="lema">Creemos algo juntos</p>
+    <!-- ✏️ TELÉFONO Y CORREO que se ven abajo. Si cambias el correo, cámbialo en los DOS lugares (mailto: y el texto). -->
+    <p class="datos">+569 3232 9614 · <a class="correo" href="mailto:catapev@gmail.com">catapev@gmail.com</a></p>
+  </div>
+
+  <div class="sello entra" style="animation-delay:1s" aria-hidden="true">
+    <svg viewBox="0 0 100 100">
+      <defs><path id="circulo" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs>
+      <text font-family="Poppins, sans-serif" font-weight="500" font-size="10.5" fill="#fff" letter-spacing="1.2">
+        <textPath href="#circulo" textLength="245">DISEÑO QUE CONECTA · MARCA QUE CRECE ·</textPath>
+      </text>
+    </svg>
+    <img src="img/asterisco-blanco.png" alt="">
+  </div>
+</main>
+<script>
+  // Arma el enlace de WhatsApp desde data-numero y data-mensaje (no hace falta editar esto)
+  var wa=document.getElementById('whatsapp');
+  var esc=document.querySelector('.escribeme');
+  if(wa){wa.href='https://wa.me/'+wa.dataset.numero.replace(/\D/g,'')+'?text='+encodeURIComponent(wa.dataset.mensaje); if(esc) esc.href=wa.href;}
+</script>
+</body>
+</html>
